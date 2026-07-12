@@ -1,0 +1,14 @@
+services:
+  bot:
+    build: .
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      DATABASE_PATH: /data/database.sqlite
+      OUTPUT_DIR: /data/generated
+    volumes:
+      - dukaan_data:/data
+
+volumes:
+  dukaan_data:

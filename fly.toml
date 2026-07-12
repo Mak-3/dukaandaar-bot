@@ -1,0 +1,22 @@
+app = "dukaan-assistant"
+primary_region = "bom"
+
+[build]
+  dockerfile = "Dockerfile"
+
+[env]
+  DATABASE_PATH = "/data/database.sqlite"
+  OUTPUT_DIR = "/data/generated"
+  NODE_ENV = "production"
+
+[mounts]
+  source = "dukaan_data"
+  destination = "/data"
+
+[[vm]]
+  memory = "512mb"
+  cpu_kind = "shared"
+  cpus = 1
+
+[deploy]
+  strategy = "immediate"

@@ -1,0 +1,44 @@
+{
+  "name": "telegram-shop-agent",
+  "version": "0.1.0",
+  "description": "AI-powered Telegram assistant for small shops: inventory, GST billing, khata (credit ledger) and reports.",
+  "type": "module",
+  "main": "dist/index.js",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "start": "node dist/index.js",
+    "build": "tsc -p tsconfig.json && mkdir -p dist/db && cp src/db/schema.sql dist/db/schema.sql",
+    "migrate": "tsx src/db/migrate.ts",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "keywords": [
+    "telegram",
+    "bot",
+    "ai-agent",
+    "gst",
+    "billing",
+    "khata",
+    "inventory",
+    "sqlite"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "@openai/agents": "^0.13.2",
+    "better-sqlite3": "^11.8.1",
+    "dotenv": "^16.4.7",
+    "grammy": "^1.34.0",
+    "pdfkit": "^0.16.0",
+    "pptxgenjs": "^3.12.0",
+    "zod": "^4.0.0"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^7.6.12",
+    "@types/node": "^22.13.1",
+    "@types/pdfkit": "^0.13.9",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.3"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

@@ -1,0 +1,10 @@
+node_modules/
+dist/
+*.log
+.env
+.env.local
+database.sqlite*
+generated/
+/data/
+.git/
+.DS_Store

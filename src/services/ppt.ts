@@ -1,14 +1,8 @@
 import PptxGenJS from "pptxgenjs";
-import { mkdirSync } from "node:fs";
 import { resolve } from "node:path";
 import { formatMoney, toRupees } from "../utils/currency.js";
 import { preferenceRepo } from "../repositories/preferenceRepo.js";
-
-function outputDir(): string {
-  const dir = resolve(process.cwd(), process.env.OUTPUT_DIR ?? "generated");
-  mkdirSync(dir, { recursive: true });
-  return dir;
-}
+import { getOutputDir } from "../utils/runtime.js";
 
 export interface SalesReportData {
   title: string;
@@ -98,7 +92,7 @@ export async function generateSalesPpt(data: SalesReportData): Promise<string> {
     prodSlide.addText("No sales in this period.", { x: 0.5, y: 2, fontSize: 16, color: "666666" });
   }
 
-  const filePath = resolve(outputDir(), `${data.title.replace(/\s+/g, "-")}-${Date.now()}.pptx`);
+  const filePath = resolve(getOutputDir(), `${data.title.replace(/\s+/g, "-")}-${Date.now()}.pptx`);
   await pptx.writeFile({ fileName: filePath });
   return filePath;
 }

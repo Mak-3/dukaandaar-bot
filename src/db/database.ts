@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { logger } from "../utils/logger.js";
+import { getStoragePaths } from "../utils/runtime.js";
 import { runMigrations } from "./migrations.js";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -10,7 +11,7 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 let db: Database.Database | null = null;
 
 export function getDatabasePath(): string {
-  return resolve(process.cwd(), process.env.DATABASE_PATH ?? "database.sqlite");
+  return getStoragePaths().databasePath;
 }
 
 export function getDb(): Database.Database {

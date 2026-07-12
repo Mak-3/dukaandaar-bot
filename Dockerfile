@@ -22,16 +22,10 @@ RUN apt-get update \
 WORKDIR /app
 
 ENV NODE_ENV=production
-ENV DATABASE_PATH=/data/database.sqlite
-ENV OUTPUT_DIR=/data/generated
 
 COPY package.json package-lock.json .npmrc ./
 RUN npm ci --omit=dev
 
 COPY --from=build /app/dist ./dist
-
-RUN mkdir -p /data/generated
-
-VOLUME ["/data"]
 
 CMD ["node", "dist/index.js"]

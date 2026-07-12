@@ -1,20 +1,15 @@
 import PDFDocument from "pdfkit";
-import { createWriteStream, mkdirSync } from "node:fs";
+import { createWriteStream } from "node:fs";
 import { resolve } from "node:path";
 import type { BillWithItems } from "../types/index.js";
 import { preferenceRepo } from "../repositories/preferenceRepo.js";
 import { productRepo } from "../repositories/productRepo.js";
 import { formatMoney } from "../utils/currency.js";
-
-function outputDir(): string {
-  const dir = resolve(process.cwd(), process.env.OUTPUT_DIR ?? "generated");
-  mkdirSync(dir, { recursive: true });
-  return dir;
-}
+import { getOutputDir } from "../utils/runtime.js";
 
 export function generateInvoicePdf(bill: BillWithItems): Promise<string> {
   const profile = preferenceRepo.getShopProfile();
-  const filePath = resolve(outputDir(), `${bill.billNumber}.pdf`);
+  const filePath = resolve(getOutputDir(), `${bill.billNumber}.pdf`);
 
   return new Promise((resolvePromise, reject) => {
     const doc = new PDFDocument({ size: "A4", margin: 50 });
